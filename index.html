@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Neon Defense - 2D Action Game</title>
+</head>
+
+<body>
+  <div id="app">
+    <!-- Game Canvas -->
+    <canvas id="gameCanvas"></canvas>
+
+    <!-- UI Overlay Layer -->
+    <div id="ui-layer">
+      <!-- Auth Screen -->
+      <div id="auth-screen" class="screen">
+        <div class="panel">
+          <h1>NEON DEFENSE</h1>
+          <input type="text" id="username-input" placeholder="Enter Username to Play" />
+          <button id="start-btn" class="btn primary">START GAME</button>
+        </div>
+      </div>
+
+      <!-- HUD (Hidden by default) -->
+      <div id="hud" class="hidden">
+        <div class="top-bar">
+          <div class="stat-box">LVL <span id="level-display">1</span></div>
+          <div class="stat-box">HP <span id="hp-display">100</span></div>
+          <div class="stat-box">XP <span id="xp-display">0</span></div>
+        </div>
+        <div class="controls-info"
+          style="color: rgba(255,255,255,0.5); font-size: 0.9rem; position: absolute; bottom: 2rem; left: 2rem;">
+          Controls: WASD (Move) | Click (Shoot) | 1-6 (Switch Weapon)
+        </div>
+        <div id="weapon-toolbar" class="toolbar-container">
+          <!-- Weapon Icons injected here -->
+        </div>
+      </div>
+
+      <!-- Game Over Screen (Hidden) -->
+      <div id="game-over-screen" class="screen hidden">
+        <h1 class="danger-text">CRITICAL FAILURE</h1>
+        <p>Score: <span id="final-score">0</span></p>
+        <button id="restart-btn" class="btn">REBOOT SYSTEM</button>
+      </div>
+
+      <!-- Victory Screen (Hidden) -->
+      <div id="victory-screen" class="screen hidden">
+        <h1 class="success-text">SYSTEM SECURED</h1>
+        <p>All threats eliminated.</p>
+        <button id="play-again-btn" class="btn">NEW GAME</button>
+      </div>
+    </div>
+  </div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+
+</html>
